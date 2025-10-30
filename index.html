@@ -1,0 +1,146 @@
+<html>
+    <head>
+        <title>Clock</title>
+        <style>
+            body{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background-color: lightgray;
+                min-height: 100vh;
+            }
+            .clock{
+                position: relative;
+                height: 300px;
+                width: 300px;
+                border: 10px solid rgb(22, 31, 121);
+                border-radius: 12%;
+                background-color: white;
+            }
+            .number{
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                text-align: center;
+                font-size: 14px;
+                font-weight: bold;
+                line-height: 25px;
+                
+            }
+            .number-1{transform: rotate(30deg);}
+            .number-2{transform: rotate(60deg);}
+            .number-3{transform: rotate(90deg);}
+            .number-4{transform: rotate(120deg);}
+            .number-5{transform: rotate(150deg);}
+            .number-6{transform: rotate(180deg);}
+            .number-7{transform: rotate(210deg);}
+            .number-8{transform: rotate(240deg);}
+            .number-9{transform: rotate(270deg);}
+            .number-10{transform: rotate(300deg);}
+            .number-11{transform: rotate(330deg);}
+            .number-12{transform: rotate(360deg);}
+
+            .number-1 span{transform: rotate(-30deg);display: inline-block;}
+            .number-2 span{transform: rotate(-60deg);display: inline-block;}
+            .number-3 span{transform: rotate(-90deg);display: inline-block;}
+            .number-4 span{transform: rotate(-120deg);display: inline-block;}
+            .number-5 span{transform: rotate(-150deg);display: inline-block;}
+            .number-6 span{transform: rotate(-180deg);display: inline-block;}
+            .number-7 span{transform: rotate(-210deg);display: inline-block;}
+            .number-8 span{transform: rotate(-240deg);display: inline-block;}
+            .number-9 span{transform: rotate(-270deg);display: inline-block;}
+            .number-10 span{transform: rotate(-300deg);display: inline-block;}
+            .number-11 span{transform: rotate(-330deg);display: inline-block;}
+            .number-12 span{transform: rotate(-360deg);display: inline-block;}
+            
+            .center{
+                position: absolute;
+                height: 15px;
+                width: 15px;
+                background-color: black;
+                border-radius: 50%;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                z-index: 10;
+            
+            }
+            .hand{
+                position: absolute;
+                left: 50%;
+                bottom: 50%;
+                transform-origin: bottom center;
+                border-radius: 5px;
+                
+
+            }
+            .hour{
+                height: 70px;
+                width: 6px;
+                background-color: black;
+                z-index: 5;
+            }
+            .minute{
+                background-color: lightgray;
+                height: 100px;
+                width: 4px;
+                z-index: 7;
+
+            }
+            .second{
+                background-color: red;
+                width: 3px;
+                height: 110px;
+                z-index: 9;
+            }
+            .hand{
+                transform: translate(-50%, 0) rotate(0deg);
+            }
+
+        </style>
+    </head>
+    <body>
+        <div class="clock">
+            <div class="number number-1"><span>1</span></div>
+            <div class="number number-2"><span>2</span></div>
+            <div class="number number-3"><span>3</span></div>
+            <div class="number number-4"><span>4</span></div>
+            <div class="number number-5"><span>5</span></div>
+            <div class="number number-6"><span>6</span></div>
+            <div class="number number-7"><span>7</span></div>
+            <div class="number number-8"><span>8</span></div>
+            <div class="number number-9"><span>9</span></div>
+            <div class="number number-10"><span>10</span></div>
+            <div class="number number-11"><span>11</span></div>
+            <div class="number number-12"><span>12</span></div>
+            <div class="hand minute" id="minute-hand"></div>
+            <div class="hand second" id="second-hand"></div>
+            <div class="hand hour" id="hour-hand"></div>
+            <div class="center"></div>
+        </div>
+        <script>
+            const hourHand= document.getElementById("hour-hand")
+            const minuteHand= document.getElementById("minute-hand")
+            const secondHand= document.getElementById("second-hand")
+
+            function updateClock(){
+                const now = new Date();
+                const hours = now.getHours();
+                const minutes = now.getMinutes();
+                const seconds = now.getSeconds();
+
+                const secondDegree = seconds * 6;
+                const minuteDegree = (minutes * 6) + (seconds * 0.1);
+                const formattedHours = hours % 12;
+                const hourDegree = (formattedHours * 30) + (minutes * 0.5);
+
+                secondHand.style.transform = `translate(-50%, 0) rotate(${secondDegree}deg)`
+                minuteHand.style.transform = `translate(-50%, 0) rotate(${minuteDegree}deg)`
+                hourHand.style.transform = `translate(-50%, 0) rotate(${hourDegree}deg)`
+            }
+            updateClock();
+            const intervalID = setInterval(updateClock, 1000)
+
+        </script>
+    </body>
+</html>
